@@ -33,7 +33,7 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 
 原理：
 
-- Observer 观察者，遍历 data 数据对象的属性，用 [Object.defineProperty](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty) 将它们转换为 getter 及 setter, 即劫持监听所有属性，当某一属性发生变化时，通知订阅者 [watcher](https://vuefe.cn/v2/guide/computed.html#watcher)
+- Observer 观察者，遍历[data 数据对象](https://vuefe.cn/v2/guide/instance.html#data-%E5%92%8C-methods)的属性，用 [Object.defineProperty](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty) 将它们转换为 getter 及 setter, 即劫持监听所有属性，当某一属性发生变化时，通知订阅者 [watcher](https://vuefe.cn/v2/guide/computed.html#watcher)
 - Compile  [指令](https://vuefe.cn/v2/guide/syntax.html#%E6%8C%87%E4%BB%A4-Directives)解析器，扫描并解析每个节点的指令，根据指令模板替换数据，并绑定相应的状态更新函数。
 - Watcher 订阅者，订阅并接收每个属性变动的通知，执行指令绑定的相应回调函数
 - Dep 消息订阅器，通过内部维护的数组来收集订阅者，数据变动触发 notify 函数，再调用订阅者的 update 方法
