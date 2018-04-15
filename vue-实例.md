@@ -1,0 +1,38 @@
+# vue 运作机制
+
+## 什么是 MVVM 模式 ？ 
+  
+1. 概念
+
+   MVVM，即 Model-View-ViewModel，一种程序架构设计思想，分为三层：
+
+   - Model:  数据层，纯数据对象
+   - View: 视图层，用户所看见的页面
+   - ViewModel: 数据层与视图层的桥接层，通过向 Model 层取数据进行业务逻辑处理后通知 View 进行绘制，当 View 状态发生变化时，ViewModel 将这种状态变化通知到 Model。
+
+开发过程中，通过抽象 View 的状态及行为，将开发实例中的 UI 和业务逻辑分开为 View 和 Model，而 View 及 Model 的通信则由 ViewModel 来桥接。
+
+图例：
+![image](https://user-images.githubusercontent.com/15927205/38775234-0d7a7bae-40b0-11e8-8a28-003989e72cb7.png)
+
+
+2. 原生 JS 实践
+
+## vue 当中的 mvvm
+
+vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并向 View 暴露数据接口及指令，当数据发生变化时，会触发劫持时绑定的方法，完成对 View 的更新。
+
+原理：
+
+- Observer 观察者，遍历 data 数据对象的属性，用 [Object.defineProperty](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty) 将它们转换为 getter 及 setter, 即劫持监听所有属性，当某一属性发生变化时，通知订阅者 [watcher](https://vuefe.cn/v2/guide/computed.html#watcher)
+- Compile  [指令](https://vuefe.cn/v2/guide/syntax.html#%E6%8C%87%E4%BB%A4-Directives)解析器，扫描并解析每个节点的指令，根据指令模板替换数据，并绑定相应的状态更新函数。
+- Watcher 订阅者，订阅并接收每个属性变动的通知，执行指令绑定的相应回调函数
+- Dep 消息订阅器，通过内部维护的数组来收集订阅者，数据变动触发 notify 函数，再调用订阅者的 update 方法
+
+图例：
+![image](https://user-images.githubusercontent.com/15927205/38775809-bd05cabc-40bd-11e8-8747-28973b36324f.png)
+
+## 参考
+- https://github.com/Ma63d/vue-analysis/issues/1
+- https://github.com/xitu/gold-miner/blob/master/TODO%2Fapproaching-android-with-mvvm.md
+- https://blog.csdn.net/u014346301/article/details/53812770
