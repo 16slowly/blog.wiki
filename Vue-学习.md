@@ -45,3 +45,7 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 - https://github.com/Ma63d/vue-analysis/issues/1
 - https://github.com/xitu/gold-miner/blob/master/TODO%2Fapproaching-android-with-mvvm.md
 - https://blog.csdn.net/u014346301/article/details/53812770
+
+# 2. vue 组件
+
+- Todolist
