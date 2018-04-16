@@ -102,6 +102,6 @@ app.use(webpackHotMiddleware(compiler))
 ```json 
 {
   "start": "cross-env NODE_ENV=development nodemon --watch webpack --watch __mocks__ ./webpack/devServer.js",
-  ...
+  // 其他脚本...
 }
 
