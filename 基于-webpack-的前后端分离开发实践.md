@@ -17,7 +17,7 @@
 
 - http-proxy: 用 nodejs 搭建本地服务器，根据开发环境，指定接口请求地址是本地 mock 的测试数据，还是后端提供的 api 地址，并能判断访问接口，根据不同接口决定不同 URL 进行转发。由于利用了 http-proxy 正向代理的模式进行了转发，采用的是服务对服务的模式，能较为完美地解决本地开发时的跨域问题。
 
-## 基于 webpack 的 http-proxy 正向代理解决跨域
+## webpack 的 http-proxy 正向代理解决跨域
 
 #### 1. 搭建 nodejs 和 http-proxy 环境：
 
