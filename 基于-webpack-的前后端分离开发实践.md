@@ -30,7 +30,29 @@
 
 核心代码 - server.js:
 
-    <未完待续>
+```js
+// 引入 express, http-proxy-middleware, mocks 及 proxyConfig
+const proxy = require('http-proxy-middleware')
+const express = require('express')
+const router = require('../_mocks_/')
+const proxyConfigs = require('./proxyConfig.js')
+
+const port = process.env.PORT || 3000 // 指定服务器启动端口，默认为 3000
+const isProduction = false  // 当前 API 环境，本地为 false， 线上为 true
+
+if(isProduction) {
+
+ const apiProxy = (targetUrl) => proxy({
+    target: targetUrl,
+    changeOrigin: true,
+    ...
+  })  
+
+ proxyConfigs.forEach(({url, target}) => app.use(url, apiProxy(target)))
+} else {
+  app.use('/api', router)
+}
+```
 
 #### 2. 集成 webpack
 
