@@ -41,14 +41,12 @@ const port = process.env.PORT || 3000 // 指定服务器启动端口，默认为
 const isProduction = false  // 当前 API 环境，本地为 false， 线上为 true
 
 if(isProduction) {
-
- const apiProxy = (targetUrl) => proxy({
-    target: targetUrl,
-    changeOrigin: true,
-    ...
-  })  
-
- proxyConfigs.forEach(({url, target}) => app.use(url, apiProxy(target)))
+   const apiProxy = (targetUrl) => proxy({
+      target: targetUrl,
+      changeOrigin: true,
+      ...
+    })  
+   proxyConfigs.forEach(({url, target}) => app.use(url, apiProxy(target)))
 } else {
   app.use('/api', router)
 }
