@@ -101,10 +101,7 @@ app.use(webpackHotMiddleware(compiler))
 
 ```json 
 {
-  "start": "npm run start:dev",
-  "start:dev": "cross-env NODE_ENV=development nodemon --watch webpack --watch __mocks__ ./webpack/devServer.js",
-  "prebuild": "npm run build:clean",
-  "build:clean": "rimraf ./dist/*",
-  "build": "cross-env NODE_ENV=production webpack --config webpack/webpack.config.prod.js --color -p",
+  "start": "cross-env NODE_ENV=development nodemon --watch webpack --watch __mocks__ ./webpack/devServer.js",
+  ...
 }
 
