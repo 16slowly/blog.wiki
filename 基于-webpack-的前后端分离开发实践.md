@@ -84,16 +84,16 @@ const webpackConfig = require('./webpack.config.dev.js')
 const app = express()
 const compiler = webpack(webpackConfig)
 
-app.use(webpackDevMiddleware(compiler, {
+app.use(webpackDevMiddleware(compiler, {  // 将经过 webpack 打包后的文件装入一个服务器
   noInfo: true,
-  publicPath: webpackConfig.output.publicPath // 指定哪个目录下启动服务, 与 webpack.config.dev.js 保持同步
+  publicPath: webpackConfig.output.publicPath // 指定在哪个目录下启动服务, 与 webpack.config.dev.js 的 publicPath 保持同步
   stats: {
     colors: true,
     chunks: false,
     chunkModules: false,
   },
 }))
-app.use(webpackHotMiddleware(compiler))
+app.use(webpackHotMiddleware(compiler)) // 热替换
 
 ```
 
