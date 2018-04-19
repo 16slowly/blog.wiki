@@ -1,0 +1,19 @@
+基于 [webpack v4.6.0](https://webpack.js.org/concepts/)
+
+## 几个核心概念
+
+- context: 定义上下文，基础目录，需要打包的文件的绝对路径，将从中解析出入口文件及 loader 执行的目标
+- entry: 定义 webpack 打包的入口文件
+  - app: 主入口文件，可以配置为一个数组，即多个入口文件
+  - vendor: 提取该配置下的依赖为独立打包入口?
+- output: 定义存放打包之后的文件的路径
+- plugins: 允许打包过程中动态插入一些参数等，如 title, favico
+- resolve: 定义模块如何被解析
+  - modules：定义被解析的模块
+  - extensions: 扩展
+  - alias: 创建 require 或 import 的别名，让模块引用更简单
+- loader: webpack 只能识别 javascript, 除此之外的文件需要用不同的 loader 进行处理，比如图片使用 url-loader 或 file-loader, css 需要用 css-loader, 在 module 中进行定义。 
+
+## 常用功能举例分析
+
+<未完待续...>
