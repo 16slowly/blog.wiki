@@ -11,7 +11,7 @@
 - resolve: 定义模块如何被解析
   - modules：定义被解析的模块
   - extensions: 扩展
-  - alias: 创建 require 或 import 的别名，让模块引用更简单
+  - alias: 创建 require 或 import 的别名，让编码过程中的模块引用更简单
 - loader: webpack 只能识别 javascript, 除此之外的文件需要用不同的 loader 进行处理，比如图片使用 url-loader 或 file-loader, css 需要用 css-loader, 在 module 中进行定义。 
 
 ## 常用功能举例分析
@@ -20,5 +20,6 @@
 2. 提升打包性能（按需加载等操作）
 3. 静态资源缓存问题
 4. 根据配置重命名图片
-5. ...
+5. ...  
+
 细节待完善...
