@@ -1,8 +1,6 @@
-基于 [webpack v4.6.0](https://webpack.js.org/concepts/)
-
-- what-webpack 是什么？
-- why-使用 webpack 带来了的好处？
-- how-怎么使用 webpack ?
+- what: webpack 是什么？
+- why: 使用 webpack 带来了的好处？
+- how: 怎么使用 webpack ?
 
 ***
 
@@ -19,6 +17,8 @@
   - extensions: 扩展
   - alias: 创建 require 或 import 的别名，让编码过程中的模块引用更简单
 - loader: webpack 只能识别 javascript, 除此之外的文件需要用不同的 loader 进行处理，比如图片使用 url-loader 或 file-loader, css 需要用 css-loader, 在 module 中进行定义。 
+
+ref https://medium.com/@rajaraodv/webpack-the-confusing-parts-58712f8fcad9
 
 ## 常用功能举例分析
 
