@@ -18,13 +18,34 @@
   - alias: 创建 require 或 import 的别名，让编码过程中的模块引用更简单
 - loader: webpack 只能识别 javascript, 除此之外的文件需要用不同的 loader 进行处理，比如图片使用 url-loader 或 file-loader, css 需要用 css-loader, 在 module 中进行定义。 
 
+## 工作流程
+
+1. 对代码进行抽离,切割。其中，loader 发生在
+2. 异步加载 chunk.
+
 ## 常用功能举例分析
 
-1. 热替换
-2. 异步加载
-3. 静态资源缓存问题
-4. 根据配置重命名图片
-5. ...  
+### 热替换
+
+   开发环境下的热替换，see [Hot Module Replacement](https://webpack.js.org/concepts/hot-module-replacement/)
+
+### 异步加载
+
+ 通过一个 installedChunks 哈希表标识拆分后的 chunk 是否已经被加载, 未被加载则动态生成 script 标签进行加载
+
+```js
+      var head = document.getElementsByTagName('head')[0];
+      var script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.charset = 'utf-8';
+      script.async = true;
+      script.src = __webpack_require__.p + "" + chunkId + "." + ({"0":"pageA","1":"pageB","3":"vendor"}[chunkId]||chunkId) + "." + {"0":"e72ce7d4","1":"69f6bbe3","2":"9adbbaa0","3":"53fa02a7"}[chunkId] + ".js";
+      head.appendChild(script);
+```
+  
+### 静态资源缓存问题
+### 根据配置重命名图片
+### ...  
 
 细节待完善...
 
