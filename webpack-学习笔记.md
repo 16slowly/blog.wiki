@@ -1,9 +1,8 @@
 基于 [webpack v4.6.0](https://webpack.js.org/concepts/)
 
-- webpack 是什么？
-- 为什么要用 webpack？
-- 使用 webpack 带来了什么好处？
-- 怎么使用 webpack ?
+- what-webpack 是什么？
+- why-使用 webpack 带来了的好处？
+- how-怎么使用 webpack ?
 
 ***
 
@@ -24,7 +23,7 @@
 ## 常用功能举例分析
 
 1. 热替换
-2. 提升打包性能（按需加载等操作）
+2. 异步加载
 3. 静态资源缓存问题
 4. 根据配置重命名图片
 5. ...  
