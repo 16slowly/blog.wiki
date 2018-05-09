@@ -23,6 +23,21 @@
 1. 对代码进行抽离,切割。其中，loader 发生在
 2. 异步加载 chunk.
 
+## 常用插件
+
+### [HtmlWebpackPlugin](https://webpack.js.org/plugins/html-webpack-plugin/)
+
+   将打包之后生成的 chunk .js 文件与 .html 结合起来
+
+   常用配置项：
+  
+  - template：指向内容自定义的 .html，如 SPA 下用于渲染组件，包含有 app 根节点的 index.html 文件.
+  - minify: 对 .html 的额外处理，压缩，去空格等。
+  - favicon: 网页 favicon,
+  - title: 网页 title,
+  - [more options](https://github.com/jantimon/html-webpack-plugin#options)
+
+  
 ## 常用功能举例分析
 
 ### 热替换
