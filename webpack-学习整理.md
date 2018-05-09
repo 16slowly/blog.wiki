@@ -27,17 +27,20 @@
 
 ### [HtmlWebpackPlugin](https://webpack.js.org/plugins/html-webpack-plugin/)
 
-   将打包之后生成的 chunk .js 文件与 .html 结合起来
+   生成 index.html, 该 html 文件包含了打包之后生成的 chunk 文件，可直接指定一个已自定义好的 index.html。
 
    常用配置项：
   
-  - template：指向内容自定义的 .html，如 SPA 下用于渲染组件，包含有 app 根节点的 index.html 文件.
+  - template：指向自定义的 .html，如 SPA 下用于渲染组件，包含有 app 根节点的 index.html 文件.
   - minify: 对 .html 的额外处理，压缩，去空格等。
   - favicon: 网页 favicon,
   - title: 网页 title,
   - [more options](https://github.com/jantimon/html-webpack-plugin#options)
-
   
+ 用 chunk 生成 .html 文件时的思考：
+
+  > 用HtmlwebpackPlugin生成html页面时，要注意chunks的顺序，默认情况下是按照chunks的字典顺序的反序排列（入口命名的字典顺序产生了chunks数组元素的id值，默认排序为auto，反向排列id值）的，如果要改变，比如安装chunks的数组下标顺序，那么可以设置chunksSortMode : "none",或者设置一个排序函数。问题是，chunks的元素id一开始用排序方法与后来（设置或不设置）排序方法规则上有差异，造成了指定auto或者none都不能达到目的。最后，只能对入口做规范，比如让公用的打包为z开头的字母（保证为最后的chunk），再采用auto排序，可以做到公用chunk被首先加载
+
 ## 常用功能举例分析
 
 ### 热替换
