@@ -16,9 +16,11 @@
   - 通过 HTTP Request header 的 Accept-Languge 字段告知服务器所请求的资源语言类型。 
   - 通过 cookie 告知。
 
-## 各插件实现机制
+## 涉及到的插件
 
 - [react-intl](https://github.com/yahoo/react-intl/wiki#intro-guides)
+  - babel-plugin-react-intl: 提取组件中的所有文本，方便进行 translate
+  - intilProvider
 
 # 参考
 - https://www.smashingmagazine.com/2017/01/internationalizing-react-apps/
