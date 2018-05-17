@@ -25,4 +25,6 @@
 - [I18nWebpackPlugin](https://webpack.docschina.org/plugins/i18n-webpack-plugin/)
 
 # 参考
+
 - https://www.smashingmagazine.com/2017/01/internationalizing-react-apps/
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl
