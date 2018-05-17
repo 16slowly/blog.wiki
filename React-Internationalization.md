@@ -22,6 +22,7 @@
 - [react-intl](https://github.com/yahoo/react-intl/wiki#intro-guides)
   - babel-plugin-react-intl: 提取组件中的所有文本，方便进行 translate
   - intilProvider
+- [I18nWebpackPlugin](https://webpack.docschina.org/plugins/i18n-webpack-plugin/)
 
 # 参考
 - https://www.smashingmagazine.com/2017/01/internationalizing-react-apps/
