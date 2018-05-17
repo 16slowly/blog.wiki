@@ -18,6 +18,7 @@
 
 ## 各插件实现机制
 
+- [react-intl](https://github.com/yahoo/react-intl/wiki#intro-guides)
 
 # 参考
 - https://www.smashingmagazine.com/2017/01/internationalizing-react-apps/
