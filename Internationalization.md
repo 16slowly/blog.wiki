@@ -8,21 +8,23 @@
 - 信息展示习惯有地域性。
 - ... 
 
+# 几种方案
+- Internationalization React App
+
 # 实现思路
 
-## 资源类型划分
+- webpack [I18nWebpackPlugin](https://webpack.docschina.org/plugins/i18n-webpack-plugin/)
+- [react-intl](https://github.com/yahoo/react-intl/wiki#intro-guides)
+  - babel-plugin-react-intl: 提取组件中的所有文本，方便进行 translate
+  - intilProvider
+- 针对不同语言分别建站，适用于大型应用
+
+## 资源类型
 
 - 静态资源，webpack 打包时生成不同语种的 bundle.js 文件
 - 动态资源，告知服务器所请求的资源语言类型，由服务器直接提供满足展示要求的语言类型
   - 通过 HTTP Request header 的 Accept-Languge 字段告知服务器所请求的资源语言类型。 
   - 通过 cookie 告知。
-
-## 涉及到的插件
-
-- [react-intl](https://github.com/yahoo/react-intl/wiki#intro-guides)
-  - babel-plugin-react-intl: 提取组件中的所有文本，方便进行 translate
-  - intilProvider
-- [I18nWebpackPlugin](https://webpack.docschina.org/plugins/i18n-webpack-plugin/)
 
 # 参考
 
