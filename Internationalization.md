@@ -4,7 +4,7 @@
 
 # 难点
 
-- 不同语种之间产生 UI 样式上的差异，比如同一句话，英语长度可能比中文长。
+- 不同语种之间产生 UI 样式上的差异，比如文字上，英语长度可能比中文长。
 - 不同地区的表达习惯不同。
 - 信息展示习惯有地域性。
 
@@ -34,10 +34,9 @@
  
 see https://www.w3.org/International/techniques/authoring-html.en?open=style
 
-- [using language attributes](https://www.w3.org/International/questions/qa-css-lang)，这个方法过于碎片化，极端情况下，每个节点都需要添加 `lang`, 不方便维护
-- 动态加载不同的
+- [using language attributes](https://www.w3.org/International/questions/qa-css-lang)，这个方法过于碎片化，极端情况下，每个节点都需要添加 `lang`, 不方便维护.
+- 根据语言，准备不同的 .css 文件，动态引入.
   
-
 ### 3. 针对不同语言分别建站，适用于大型应用。
 
 # 参考
