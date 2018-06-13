@@ -1,29 +1,35 @@
 # 背景
   威爱通需要支持国际化，由于需要支持的语种类型简单，且应用本身
 
-# 国际化难点
+# 难点
 
 - 不同语种之间产生 UI 样式上的差异，比如同一句话，英语长度可能比中文长。
 - 不同地区的表达习惯不同。
 - 信息展示习惯有地域性。
 
-# 几种方案
-- Internationalization React App
-
 # 实现思路
 
-- webpack [I18nWebpackPlugin](https://webpack.docschina.org/plugins/i18n-webpack-plugin/)
-- [react-intl](https://github.com/yahoo/react-intl/wiki#intro-guides)
-  - babel-plugin-react-intl: 提取组件中的所有文本，方便进行 translate
-  - intilProvider
-- 针对不同语言分别建站，适用于大型应用
+## 资源
 
-## 资源类型
+- 静态资源，语言包。
+- 动态资源，可通过 HTTP Request header 的 Accept-Languge 或 cookie 告知服务器所请求的资源的语言类型。
 
-- 静态资源，webpack 打包时生成不同语种的 bundle.js 文件
-- 动态资源，告知服务器所请求的资源语言类型，由服务器直接提供满足展示要求的语言类型
-  - 通过 HTTP Request header 的 Accept-Languge 字段告知服务器所请求的资源语言类型。 
-  - 通过 cookie 告知。
+## 策略
+
+### 1. webpack [I18nWebpackPlugin](https://webpack.docschina.org/plugins/i18n-webpack-plugin/)
+
+ '编译'过程中引入语言包，直接生成不同语种的 bundle.js 文件，由于启用了静态资源（hash）缓存策略, 该方案无法满足用户自由切换语言的需求。
+
+### 2. [react-intl](https://github.com/yahoo/react-intl/wiki#intro-guides)
+ 
+ 运行过程中引入语言包，用户切换语言时，通过 reload，重新注入切换后的语言包。
+
+- babel-plugin-react-intl, 提取组件中的所有文本，方便进行 translate
+- [IntlProvider 组件](https://github.com/yahoo/react-intl/wiki/Components#intlprovider)，包裹应用的 APP 根节点，使得整个应用都处于 react-intl 上下文中，通过为该上下文配置语言（locale）,语种映射表（messages），达到在应用的任何一处都能访问到 lacale 及语种映射表。
+- [FormattedMessage 组件](https://github.com/yahoo/react-intl/wiki/API#formatmessage), 提供转换复杂文本（带有动态变化词组的文本）的能力，如方案二中的 formate 方法，需要转换的文本通过使用 id 访问 IntlProvider 配置的语种映射表。
+- [injectIntl 方法](https://github.com/yahoo/react-intl/wiki/API#injection-api), 组件通过该方法的加持，将具备访问从根节点流入的 messages 及 locale 的能力。
+
+### 3. 针对不同语言分别建站，适用于大型应用。
 
 # 参考
 
