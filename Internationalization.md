@@ -1,5 +1,6 @@
 # 背景
-  威爱通需要支持国际化，由于需要支持的语种类型简单，且应用本身
+
+  威爱通需要支持 zh-CN, en-US, zh-TW 三种语言，
 
 # 难点
 
@@ -9,12 +10,12 @@
 
 # 实现思路
 
-## 资源
+## 准备资源
 
-- 静态资源，语言包。
-- 动态资源，可通过 HTTP Request header 的 Accept-Languge 或 cookie 告知服务器所请求的资源的语言类型。
+- 静态资源，固定词组的不同语言包。
+- 动态资源，可通过 HTTP Request header 的 Accept-Languge 或 cookie 告知服务器所请求资源的语言类型。
 
-## 策略
+## 实现策略
 
 ### 1. webpack [I18nWebpackPlugin](https://webpack.docschina.org/plugins/i18n-webpack-plugin/)
 
@@ -29,9 +30,18 @@
 - [FormattedMessage 组件](https://github.com/yahoo/react-intl/wiki/API#formatmessage), 提供转换复杂文本（带有动态变化词组的文本）的能力，如方案二中的 formate 方法，需要转换的文本通过使用 id 访问 IntlProvider 配置的语种映射表。
 - [injectIntl 方法](https://github.com/yahoo/react-intl/wiki/API#injection-api), 组件通过该方法的加持，将具备访问从根节点流入的 messages 及 locale 的能力。
 
+### 4. 样式处理
+ 
+see https://www.w3.org/International/techniques/authoring-html.en?open=style
+
+- [using language attributes](https://www.w3.org/International/questions/qa-css-lang)，这个方法过于碎片化，极端情况下，每个节点都需要添加 `lang`, 不方便维护
+- 动态加载不同的
+  
+
 ### 3. 针对不同语言分别建站，适用于大型应用。
 
 # 参考
 
+- https://survivejs.com/webpack/techniques/i18n/ 
 - https://www.smashingmagazine.com/2017/01/internationalizing-react-apps/
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl
