@@ -50,4 +50,20 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 # 2. vue 生命周期
 
 # 3. vue 组件
+
+## 1. 几个概念：
+
+- data: _function_, 以返回值形式存放组件渲染所需的数据, 可在此对数据进行数据变换，如调用枚举等。
+- methods: _object_, 定义组件需要执行的方法及处理函数，如 button 的点击事件等。
+- computed: _object_, 存放需要计算的属性，该属性拥有两种方法：
+  - getter: 返回经过计算的属性。
+  - setter: 接收一个参数，当对该属性赋值时，将会调用该方法，与该属性存在计算关系的其他属性将会受到影响。
+- watch: _object_, 监听某一属性，当该属性发生变化时，触发 callback 。
+
+** 注： **
+
+- computed vs methods：computed 类的属性具有缓存功能，即所依赖的属性不发生变化时，该属性的 callback 也不会被调用，即其不会发生变化。
+- computed vs watch: computed 类的属性主动依赖其他属性，当所依赖的属性发生变化时，该属性的 callback 主动触发，改变当前属性；watch 是监听已定义好的属性，当该属性发生变化时，触发 callback，需要随之变化的属性相应地得到改变。
+
+
 - Todolist
