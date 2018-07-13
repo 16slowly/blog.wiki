@@ -49,7 +49,7 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 
 # 2. vue 生命周期
 
-# 3. vue 组件
+# 3. vue 实践
 
 ## 1. 关键知识点(不同于 react)：
 
@@ -74,6 +74,6 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 - v- bind:
 - v-for:
 
-### 组件
+## 2 .组件
 
 - Todolist
