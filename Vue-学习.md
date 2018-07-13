@@ -12,15 +12,14 @@
   
 1. 概念
 
-   MVVM，即 Model-View-ViewModel，一种程序架构设计思想，分为三层：
+   MVVM，即 Model-View-ViewModel，一种程序架构设计思想，通过抽象 View 的状态及行为，将开发实例中的 UI 和业务逻辑分开为 View 和 Model，而 View 及 Model 的通信则由 ViewModel 来桥接：
 
    - Model:  数据层，纯数据对象
    - View: 视图层，用户所看见的页面
    - ViewModel: 数据层与视图层的桥接层，通过向 Model 层取数据进行业务逻辑处理后通知 View 进行绘制，当 View 状态发生变化时，ViewModel 将这种状态变化通知到 Model。
 
-开发过程中，通过抽象 View 的状态及行为，将开发实例中的 UI 和业务逻辑分开为 View 和 Model，而 View 及 Model 的通信则由 ViewModel 来桥接。
-
 图例：
+
 ![image](https://user-images.githubusercontent.com/15927205/38775234-0d7a7bae-40b0-11e8-8a28-003989e72cb7.png)
 
 
@@ -58,9 +57,10 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 - computed: _object_, 存放需要计算的属性，该属性拥有两种方法：
   - getter: 返回经过计算的属性。
   - setter: 接收一个参数，当对该属性赋值时，将会调用该方法，与该属性存在计算关系的其他属性将会受到影响。
-- watch: _object_, 监听某一属性，当该属性发生变化时，触发 callback 。
+- watch: _object_, 监听某一属性，当该属性发生变化时，触发 callback。通常用在数据变化引起异步执行或开销较大的计算当中，如发送数据请求。
 
-** 注： **
+
+**注意：**
 
 - computed vs methods：computed 类的属性具有缓存功能，即所依赖的属性不发生变化时，该属性的 callback 也不会被调用，即其不会发生变化。
 - computed vs watch: computed 类的属性主动依赖其他属性，当所依赖的属性发生变化时，该属性的 callback 主动触发，改变当前属性；watch 是监听已定义好的属性，当该属性发生变化时，触发 callback，需要随之变化的属性相应地得到改变。
