@@ -6,7 +6,7 @@
 
 ***
 
-# 1. vue 设计原理
+# 一. vue 设计原理
 
 ## 什么是 MVVM 模式 ？ 
   
@@ -47,9 +47,9 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 - https://github.com/xitu/gold-miner/blob/master/TODO%2Fapproaching-android-with-mvvm.md
 - https://blog.csdn.net/u014346301/article/details/53812770
 
-# 2. vue 生命周期
+# 二. vue 生命周期
 
-# 3. vue 实践
+# 三. vue 实践
 
 ## 1. 关键知识点(不同于 react)：
 
@@ -71,9 +71,13 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 
 - v-if:
 - v-on:
-- v- bind:
+- v-bind:
 - v-for:
+- v-show：
+- v-model:
 
-## 2 .组件
+## 2. 组件
 
-- Todolist
+- 组件间的事件通信机制： https://alligator.io/vuejs/global-event-bus/
+
+### `<Todolist />`
