@@ -52,7 +52,7 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 
 ### 1. `created` 
 
- vue 实例被创建时执行, 相当于 react 的 willMount  
+ vue 实例被创建时执行, 相当于 react 的 componentDidMount  
  例如，监听事件并执行回调
 
 ```js
