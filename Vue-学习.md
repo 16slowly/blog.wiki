@@ -69,6 +69,8 @@ created () {
 
 ### API:
 
+- components: 注册该组件可能需要使用的子组件。
+- props: 接收由父组件传递而来的数据。
 - data: _function_, 以返回值形式存放组件渲染所需的数据, 可在此对数据进行数据变换，如调用枚举等。
 - methods: _object_, 定义组件需要执行的方法及处理函数，如 button 的点击事件等。
 - computed: _object_, 存放需要计算的属性，该属性拥有两种方法：
