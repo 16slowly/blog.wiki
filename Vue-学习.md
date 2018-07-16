@@ -43,6 +43,7 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 ![image](https://user-images.githubusercontent.com/15927205/38775809-bd05cabc-40bd-11e8-8747-28973b36324f.png)
 
 ## 参考
+
 - https://github.com/Ma63d/vue-analysis/issues/1
 - https://github.com/xitu/gold-miner/blob/master/TODO%2Fapproaching-android-with-mvvm.md
 - https://blog.csdn.net/u014346301/article/details/53812770
@@ -52,7 +53,7 @@ vue 是使用 MVVM 模式的典范，ViewModel 通过对数据进行劫持，并
 ### 1. `created` 
 
  vue 实例被创建时执行, 相当于 react 的 willMount  
- 例如，使用事件总调度监听事件并执行回调
+ 例如，监听事件并执行回调
 
 ```js
 created () {
@@ -62,11 +63,9 @@ created () {
 }
 ```
 
-
-
 # 三. vue 实践
 
-## 1. 关键知识点(不同于 react)：
+## 1. 知识点(不同于 react)：
 
 ### API:
 
